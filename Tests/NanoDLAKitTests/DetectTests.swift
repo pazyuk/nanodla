@@ -682,7 +682,9 @@ final class DetectTests: XCTestCase {
 
         // Манчестер 10 кбит/с
         s = Sig(1_000_000, 0.1, idle: 0)
-        for (k, bit) in binary(100, seed: 9).flatMap({ b in (0..<8).map { b & (1 << $0) != 0 } }).enumerated() {
+        // тип замыкания указан явно: Swift 6.2 на CI сам его не выводит
+        let bits = binary(100, seed: 9).flatMap { (b: UInt8) -> [Bool] in (0..<8).map { b & (1 << $0) != 0 } }
+        for (k, bit) in bits.enumerated() {
             s.set(0, bit, 0.005 + Double(k) * 100e-6)
             s.set(0, !bit, 0.005 + Double(k) * 100e-6 + 50e-6)
         }
