@@ -1,0 +1,197 @@
+/* Ключ — русская строка из исходников (язык разработки), значение — перевод. */
+
+/* единицы */
+"с" = "s";
+"мс" = "ms";
+"мкс" = "µs";
+"нс" = "ns";
+"МГц" = "MHz";
+"кГц" = "kHz";
+"Гц" = "Hz";
+"М" = "M";
+"к" = "k";
+
+/* панель управления */
+"Частота:" = "Sample rate:";
+"Длительность:" = "Duration:";
+"= %@ сэмплов" = "= %@ samples";
+"■ Стоп" = "■ Stop";
+"● Захват" = "● Capture";
+"Весь захват (⌘0)" = "Whole capture (⌘0)";
+"Приблизить (⌘+)" = "Zoom in (⌘+)";
+"Отдалить (⌘−)" = "Zoom out (⌘−)";
+"● Демо" = "● Demo";
+"● Подключён" = "● Connected";
+"○ Не подключён" = "○ Not connected";
+"Триггер:" = "Trigger:";
+"нет" = "none";
+"фронт ↑" = "rising ↑";
+"спад ↓" = "falling ↓";
+"высокий" = "high";
+"низкий" = "low";
+"Предыстория: доля захвата до триггера" = "Pre-trigger: share of the capture before the trigger";
+"жду триггер…" = "waiting for trigger…";
+
+/* файл */
+"Открыть…" = "Open…";
+"Сохранить как…" = "Save As…";
+"Открываю %@…" = "Opening %@…";
+"Сохраняю %@…" = "Saving %@…";
+
+/* осциллограмма и измерения */
+"Нажмите «Захват» (⌘R)" = "Press “Capture” (⌘R)";
+"клик — маркер A, ⇧клик — B" = "click — marker A, ⇧click — B";
+"Убрать маркеры" = "Clear markers";
+"Обзор всего захвата: тяните рамку — панорама, её края — масштаб, клик — перейти" = "Overview of the whole capture: drag the frame to pan, its edges to zoom, click to jump";
+"%@ сэмплов · %@ · %@" = "%@ samples · %@ · %@";
+"ширина %@" = "width %@";
+"период %@" = "period %@";
+"заполнение %.0f %%" = "duty %.0f %%";
+"%@: «%@» · начало %@ · длительность %@" = "%@: “%@” · start %@ · duration %@";
+"фронтов %lld" = "%lld edges";
+"в среднем %@" = "average %@";
+"Маркеры по краям импульса" = "Markers at Pulse Edges";
+"Поставить маркеры по краям" = "Set Markers at Edges";
+"Скопировать текст" = "Copy Text";
+"Скопировать строку целиком" = "Copy Whole Row";
+
+/* каналы */
+"Каналы" = "Channels";
+"Скрыть канал" = "Hide Channel";
+"Показать все каналы" = "Show All Channels";
+"Выше" = "Move Up";
+"Ниже" = "Move Down";
+"Потяните, чтобы переставить дорожку" = "Drag to reorder the track";
+
+/* декодеры */
+"Декодеры: brew install sigrok-cli" = "Decoders: brew install sigrok-cli";
+"Добавить декодер…" = "Add decoder…";
+"Поиск" = "Search";
+"Настроить декодер" = "Configure decoder";
+"Удалить декодер" = "Remove decoder";
+"Добавить поверх…" = "Stack on top…";
+"Поверх %@ ставить нечего" = "Nothing can be stacked on %@";
+"Загружаю список декодеров…" = "Loading the decoder list…";
+"Параметры %@" = "%@ options";
+"Каналы %@ (* — обязательные)" = "%@ channels (* — required)";
+"Параметры" = "Options";
+"Отмена" = "Cancel";
+"Готово" = "Done";
+"декодирование…" = "decoding…";
+"нет аннотаций" = "no annotations";
+"назначьте каналы" = "assign channels";
+"прочее" = "other";
+
+/* ошибки */
+"Не найдена прошивка %@.fw — положите её в /opt/homebrew/share/sigrok-firmware/" = "Firmware %@.fw not found — put it in /opt/homebrew/share/sigrok-firmware/";
+"Список декодеров: %@" = "Decoder list: %@";
+"Декодер %@: %@" = "Decoder %@: %@";
+"Декодер %@ работает только поверх другого декодера" = "Decoder %@ only works stacked on another decoder";
+"Канал %@: нет канала %lld" = "Channel %@: there is no channel %lld";
+"Установите sigrok-cli: brew install sigrok-cli" = "Install sigrok-cli: brew install sigrok-cli";
+"sigrok-cli завершился с кодом %d" = "sigrok-cli exited with code %d";
+
+/* USB.swift */
+"%@: IOReturn 0x%x" = "%@: IOReturn 0x%x";
+"(прибор занят другой программой — PulseView, sigrok-cli?)" = "(the device is in use by another program — PulseView, sigrok-cli?)";
+"nanoDLA не подключён" = "nanoDLA is not connected";
+"Интерфейс USB не появился после выбора конфигурации" = "USB interface did not appear after selecting the configuration";
+"Короткий ответ на запрос 0x%x: %d из %d байт" = "Short reply to request 0x%x: %d of %d bytes";
+"Нарушен порядок USB-трансферов" = "USB transfers arrived out of order";
+"Не найдена конечная точка данных (bulk IN 0x82)" = "Data endpoint not found (bulk IN 0x82)";
+"Не удалось выбрать конфигурацию USB" = "Failed to select the USB configuration";
+"Не удалось загрузить прошивку" = "Failed to upload the firmware";
+"Не удалось запустить захват" = "Failed to start the capture";
+"Не удалось открыть интерфейс USB" = "Failed to open the USB interface";
+"Не удалось открыть прибор" = "Failed to open the device";
+"Не удалось поставить чтение USB в очередь" = "Failed to enqueue a USB read";
+"Нужна прошивка fx2lafw 1.x, в приборе %d.x" = "fx2lafw firmware 1.x is required, the device has %d.x";
+"Ошибка чтения USB" = "USB read error";
+"Прибор не вернулся на шину после загрузки прошивки" = "The device did not come back after the firmware upload";
+"Прибор перестал отдавать данные (получено %ld) — вероятно, переполнение FIFO, попробуйте частоту ниже" = "The device stopped sending data (got %ld) — probably a FIFO overflow, try a lower sample rate";
+"Прошивка не отвечает на запрос версии" = "The firmware does not answer the version request";
+"Файл прошивки пуст или больше 64 КБ" = "The firmware file is empty or larger than 64 KB";
+"Частота %d Гц не поддерживается" = "Sample rate %d Hz is not supported";
+
+/* Sr.swift */
+"%@ — не файл сессии sigrok (.sr)" = "%@ is not a sigrok session file (.sr)";
+"В файле %@ только аналоговые каналы — они не поддерживаются" = "%@ contains only analog channels, which are not supported";
+"В файле %@ нет логических данных" = "%@ contains no logic data";
+"В файле %@ не указана частота дискретизации" = "%@ does not specify a sample rate";
+"%@ завершился с кодом %d" = "%@ exited with code %d";
+
+/* расшифровка: таблица, терминал, поиск */
+"Расшифровка" = "Decode Panel";
+"Расшифровка: таблица и терминал (⌘T)" = "Decode panel: table and terminal (⌘T)";
+"Таблица" = "Table";
+"Терминал" = "Terminal";
+"найдено %lld" = "%lld found";
+"Предыдущая (⇧⌘G)" = "Previous (⇧⌘G)";
+"Следующая (⌘G)" = "Next (⌘G)";
+"Все декодеры" = "All decoders";
+"Строки" = "Rows";
+"Какие классы аннотаций показывать; биты, старт/стоп и чётность по умолчанию скрыты" = "Which annotation classes to show; bits, start/stop and parity are hidden by default";
+"Экспорт CSV…" = "Export CSV…";
+"Экспортировать расшифровку…" = "Export Decoded Data…";
+"Добавьте декодер UART" = "Add a UART decoder";
+"Добавить UART…" = "Add UART…";
+"Скопировать всё" = "Copy All";
+"Терминал понимает только форматы hex и ascii, а у декодера выбран «%@». Смените format в настройках декодера UART." = "The terminal understands only the hex and ascii formats, but the decoder is set to “%@”. Change format in the UART decoder settings.";
+
+/* навигация */
+"Навигация" = "Navigate";
+"Следующий фронт (маркер A)" = "Next Edge (Marker A)";
+"Предыдущий фронт (маркер A)" = "Previous Edge (Marker A)";
+"Следующий фронт (маркер B)" = "Next Edge (Marker B)";
+"Предыдущий фронт (маркер B)" = "Previous Edge (Marker B)";
+"Активный канал выше" = "Active Channel Up";
+"Активный канал ниже" = "Active Channel Down";
+"Следующая аннотация" = "Next Annotation";
+"Предыдущая аннотация" = "Previous Annotation";
+"Найти в расшифровке…" = "Find in Decoded Data…";
+"Найти далее" = "Find Next";
+"Найти ранее" = "Find Previous";
+"В начало захвата" = "Go to Capture Start";
+"В конец захвата" = "Go to Capture End";
+"К триггеру" = "Go to Trigger";
+
+/* автоопределение протоколов */
+"Что это? Определить протоколы по сигналу (⌘D)" = "What is this? Detect protocols from the signal (⌘D)";
+"Определить протоколы" = "Detect Protocols";
+"Что это за сигналы" = "What these signals are";
+"Знакомых протоколов не найдено." = "No known protocols found.";
+"Что помогает: захват подлиннее, чтобы в него попало несколько байт или транзакций; частота дискретизации хотя бы в 4 раза выше скорости сигнала." = "What helps: a longer capture that contains several bytes or transactions; a sample rate at least 4 times the signal speed.";
+"Без sigrok-cli проверка слабее, а декодеры добавить нельзя: brew install sigrok-cli" = "Without sigrok-cli the check is weaker and decoders cannot be added: brew install sigrok-cli";
+"Переименовать каналы" = "Rename channels";
+"Только каналы с именем по умолчанию (D0…D7)" = "Only channels that still have a default name (D0…D7)";
+"Закрыть" = "Close";
+"Применить" = "Apply";
+"высокая" = "high";
+"средняя" = "medium";
+"низкая" = "low";
+"уверенность %@, %lld %%" = "confidence %@, %lld %%";
+"уже добавлен" = "already added";
+"обновить настройки" = "update settings";
+"добавить декодер" = "add decoder";
+
+/* Detect.swift */
+"%@ Гц" = "%@ Hz";
+"%@ кГц" = "%@ kHz";
+"%@ МГц" = "%@ MHz";
+"Меандр %@, %lld %%" = "Square wave %@, %lld %%";
+"ШИМ %@, %lld %%" = "PWM %@, %lld %%";
+"%lld периодов подряд без сбоев" = "%lld consecutive periods without glitches";
+"%@, инвертирован" = "%@, inverted";
+"%lld байт без ошибок кадра, %lld %% печатных" = "%lld bytes without framing errors, %lld %% printable";
+"%lld байт, ошибок кадра или чётности: %lld, %lld %% печатных" = "%lld bytes, framing or parity errors: %lld, %lld %% printable";
+"%@; нестандартная скорость" = "%@; non-standard baud rate";
+"%@; без проверки декодером sigrok" = "%@; not verified with the sigrok decoder";
+"транзакций: %lld, байт: %lld" = "transactions: %lld, bytes: %lld";
+"транзакций: %lld, байт: %lld, ACK: %lld, NACK: %lld" = "transactions: %lld, bytes: %lld, ACK: %lld, NACK: %lld";
+"байт: %lld, пачек: %lld" = "bytes: %lld, bursts: %lld";
+"MOSI и MISO различить нельзя — возможно, их надо поменять местами" = "MOSI and MISO cannot be told apart — they may need to be swapped";
+"линия данных названа MOSI условно — может быть и MISO" = "the data line is labelled MOSI tentatively — it may be MISO";
+"CS активен высоким" = "CS is active high";
+"CS активен низким" = "CS is active low";
+"CS не найден — границы байтов могут съехать" = "CS not found — byte boundaries may drift";
+"начало: %@" = "starts with: %@";
