@@ -34,7 +34,7 @@ jobs:
           test -f "$app/Contents/Resources/ru.lproj/Localizable.strings"
           test -f "$app/Contents/Resources/en.lproj/Localizable.strings"
           test -f "$app/Contents/Resources/AppIcon.icns"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist" | grep -qx ge.nanodla.app
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist" | grep -qx nanodla.pazyuk.com
           codesign --verify --strict --verbose=2 "$app"
           ls -la "$app/Contents" "$app/Contents/Resources"
           # Обычная сборка — не в песочнице: ей нужен sigrok-cli.

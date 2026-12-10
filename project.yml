@@ -4,7 +4,7 @@
 # put together by hand in build_app.sh.
 name: nanoDLA
 options:
-  bundleIdPrefix: ge.nanodla
+  bundleIdPrefix: com.pazyuk
   deploymentTarget:
     macOS: "14.0"
   developmentLanguage: ru
@@ -46,7 +46,9 @@ targets:
         product: NanoDLAKit
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: ge.nanodla.app
+        # The identifier the app is registered under in App Store Connect. It was
+        # ge.nanodla.app until 2026-12-10; nothing had been released under that.
+        PRODUCT_BUNDLE_IDENTIFIER: nanodla.pazyuk.com
         PRODUCT_NAME: nanoDLA
         # Not "NanoDLA": Package.swift has an executable target of that name
         # over the same sources (`swift run NanoDLA`), and two modules that
