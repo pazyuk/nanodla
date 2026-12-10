@@ -37,7 +37,7 @@ SwiftUI, без зависимостей, драйверов и libusb — с п
 
 ## Установка
 
-Скачайте `nanoDLA-<версия>.zip` из [Releases](../../releases), распакуйте и перенесите `nanoDLA.app` в
+Скачайте `nanoDLA-<версия>.dmg` из [Releases](../../releases), откройте и перетащите `nanoDLA.app` в
 `/Applications`. Для декодеров протоколов: `brew install sigrok-cli`.
 
 Для сборки из исходников нужны macOS 14+, Xcode и [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`):
@@ -94,32 +94,28 @@ project.yml           проект Xcode (генерируется XcodeGen: mak
 
 ## Релизы
 
-`.github/workflows/release.yml` гоняет тесты на каждый push и pull request. По тегу собирается
-универсальное приложение, подписывается Developer ID, нотаризуется и публикуется как
-`nanoDLA-<версия>.zip` в [GitHub Releases](../../releases):
+Релиз выпускается тегом:
 
 ```sh
 git tag v1.1.0 && git push origin v1.1.0
 ```
 
-Версия берётся из тега, номер сборки — из номера запуска CI.
+`.github/workflows/release.yml` публикует его двумя путями:
 
-Разовая настройка (нужно участие в Apple Developer Program):
+- **GitHub Releases** — универсальное приложение, подписанное Developer ID и нотаризованное:
+  `nanoDLA-<версия>.dmg`, то же приложение в `.zip` и контрольные суммы. Это полная сборка: без
+  песочницы, с декодерами протоколов через `sigrok-cli`.
+- **App Store Connect (TestFlight)** — сборка в песочнице (`make appstore` собирает такую же локально).
+  Песочница не даёт запускать `sigrok-cli`, установленный из Homebrew, поэтому эта сборка работает
+  так, как приложение работает без него: захват, измерения, экспорт и файлы `.sr`, без внешних
+  декодеров.
 
-1. В [Apple Developer](https://developer.apple.com/account) создать сертификат
-   *Developer ID Application* и экспортировать его с закрытым ключом из «Связки ключей» в `.p12`.
-2. Создать ключ App Store Connect API (Users and Access → Integrations, роль *Developer*) — им выполняется нотаризация.
-3. Добавить секреты репозитория:
+Версия берётся из тега, номер сборки — число коммитов. При ручном запуске (Actions → Release → Run
+workflow) тот же прогон собирает версию из `project.yml` и оставляет релиз на GitHub черновиком.
 
-| Секрет | Значение |
-| --- | --- |
-| `MAC_CERTS_P12` | `base64 -i cert.p12` |
-| `MAC_CERTS_PASSWORD` | пароль от `.p12` |
-| `ASC_KEY_ID`, `ASC_ISSUER_ID` | ID ключа и issuer ID |
-| `ASC_KEY_P8` | содержимое `AuthKey_XXXX.p8` |
-
-В Mac App Store приложения нет: обязательная там песочница не даёт запускать `sigrok-cli`,
-а условия App Store конфликтуют с GPL.
+Самой процедуры сборки и публикации в этом репозитории нет: она общая для всех приложений
+организации — [xdevapp/release](https://github.com/xdevapp/release); в её README перечислены секреты
+подписи. `.github/workflows/ci.yml` гоняет тесты и собирает оба варианта на каждый push и pull request.
 
 ## Лицензия
 

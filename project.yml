@@ -8,6 +8,16 @@ options:
   deploymentTarget:
     macOS: "14.0"
   developmentLanguage: ru
+# Две релизные конфигурации, потому что приложение выходит двумя путями:
+#   Release  — Developer ID, для GitHub Releases: без песочницы, с декодерами
+#              через sigrok-cli.
+#   AppStore — сборка для App Store Connect (TestFlight): в песочнице. В ней
+#              sigrok-cli из Homebrew запустить нельзя, и приложение работает
+#              так, как без него: захват, измерения, экспорт, файлы .sr.
+configs:
+  Debug: debug
+  Release: release
+  AppStore: release
 packages:
   # This repository's own Package.swift: the capture core, the decoders and
   # their tests stay a plain Swift package, so `swift test` needs no Xcode
@@ -45,19 +55,27 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
         INFOPLIST_KEY_NSHumanReadableCopyright: "GPL-3.0-or-later"
+        # Своего шифрования в приложении нет; без этого ключа App Store Connect
+        # задаёт один и тот же вопрос при каждой загрузке.
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # Signed to run locally. A release is re-signed with Developer ID by
         # the shared release process, which is the only place the certificate
         # exists.
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual
-        # Not sandboxed: the app talks to a USB device directly and can run
-        # sigrok-cli, which the sandbox forbids — the reason there is no Mac
-        # App Store build. Hardened Runtime needs no entitlement for either.
+        # Not sandboxed by default: the app talks to a USB device directly
+        # and runs sigrok-cli, which the sandbox forbids. Hardened Runtime
+        # needs no entitlement for either. The AppStore configuration is the
+        # sandboxed one.
         ENABLE_APP_SANDBOX: NO
       configs:
         Release:
           ENABLE_HARDENED_RUNTIME: YES
+        AppStore:
+          ENABLE_HARDENED_RUNTIME: YES
+          ENABLE_APP_SANDBOX: YES
+          CODE_SIGN_ENTITLEMENTS: App/AppStore.entitlements
 schemes:
   nanoDLA:
     build:

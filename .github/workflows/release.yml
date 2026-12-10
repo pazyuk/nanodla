@@ -1,4 +1,5 @@
-# Тег vX.Y.Z — подписанная Developer ID и нотаризованная сборка в GitHub Releases.
+# Тег vX.Y.Z — подписанная Developer ID и нотаризованная сборка в GitHub Releases
+# и сборка в песочнице в App Store Connect (TestFlight).
 #
 # Самой процедуры здесь нет: она общая для всех приложений организации и лежит
 # в xdevapp/release. Этот файл — строки, которые говорят, какое приложение.
@@ -25,7 +26,7 @@ jobs:
       scheme: nanoDLA
       platform: macos
       run-tests: true
-      # В Mac App Store приложения нет (песочница не даёт запускать
-      # sigrok-cli, а условия магазина конфликтуют с GPL), поэтому канал один.
-      channels: github
+      channels: github testflight
+      # Сборка для магазина — своя конфигурация в project.yml: в песочнице.
+      testflight-configuration: AppStore
     secrets: inherit

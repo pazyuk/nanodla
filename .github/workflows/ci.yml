@@ -37,3 +37,13 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist" | grep -qx ge.nanodla.app
           codesign --verify --strict --verbose=2 "$app"
           ls -la "$app/Contents" "$app/Contents/Resources"
+          # Обычная сборка — не в песочнице: ей нужен sigrok-cli.
+          ! codesign -d --entitlements - "$app" 2>/dev/null | grep -q app-sandbox
+      - name: Сборка в песочнице (как для App Store, подпись для локального запуска)
+        run: |
+          make appstore
+          app=build/Build/Products/AppStore/nanoDLA.app
+          codesign --verify --strict --verbose=2 "$app"
+          codesign -d --entitlements - "$app" 2>/dev/null | grep -q app-sandbox
+          codesign -d --entitlements - "$app" 2>/dev/null | grep -q device.usb
+          test -f "$app/Contents/Resources/fx2lafw-saleae-logic.fw"
