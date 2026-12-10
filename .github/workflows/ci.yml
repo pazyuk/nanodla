@@ -1,0 +1,39 @@
+# Тесты и сборка приложения — на каждый push и pull request.
+# Релиз по тегу vX.Y.Z — в release.yml.
+name: CI
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Тесты пакета
+        run: swift test
+      - name: XcodeGen
+        run: command -v xcodegen || brew install xcodegen
+      - name: Сборка приложения (Release, подпись для локального запуска)
+        run: |
+          xcodebuild -version
+          make build
+          app=build/Build/Products/Release/nanoDLA.app
+          # То, что раньше клал в бандл build_app.sh руками: проверяем, что
+          # проект Xcode кладёт то же самое.
+          test -f "$app/Contents/Resources/fx2lafw-saleae-logic.fw"
+          test -f "$app/Contents/Resources/ru.lproj/Localizable.strings"
+          test -f "$app/Contents/Resources/en.lproj/Localizable.strings"
+          test -f "$app/Contents/Resources/AppIcon.icns"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist" | grep -qx ge.nanodla.app
+          codesign --verify --strict --verbose=2 "$app"
+          ls -la "$app/Contents" "$app/Contents/Resources"

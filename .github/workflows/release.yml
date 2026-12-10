@@ -1,68 +1,30 @@
-# Тесты — на каждый push и PR. Тег vX.Y.Z — подписанная и нотаризованная сборка в GitHub Releases.
-# Секреты (Settings → Secrets and variables → Actions), подробности — README, раздел «Релизы»:
-#   MAC_CERTS_P12, MAC_CERTS_PASSWORD — .p12 (base64) с сертификатом «Developer ID Application»
-#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 — ключ App Store Connect API для нотаризации (содержимое .p8)
-name: CI
+# Тег vX.Y.Z — подписанная Developer ID и нотаризованная сборка в GitHub Releases.
+#
+# Самой процедуры здесь нет: она общая для всех приложений организации и лежит
+# в xdevapp/release. Этот файл — строки, которые говорят, какое приложение.
+# Секреты подписи приходят из организации; что это за секреты и откуда они
+# берутся — README того репозитория.
+name: Release
 on:
   push:
-    branches: ['**']
-    tags: ['v*']
-  pull_request:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # создать релиз и приложить к нему файл
+
+# Номер сборки — число коммитов; два прогона наперегонки взяли бы один номер.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
-  test:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: swift test
-
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: test
-    runs-on: macos-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Сертификат
-        env:
-          MAC_CERTS_P12: ${{ secrets.MAC_CERTS_P12 }}
-          MAC_CERTS_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
-        run: |
-          KC="$RUNNER_TEMP/build.keychain-db"
-          security create-keychain -p ci "$KC"
-          security set-keychain-settings -lut 3600 "$KC"
-          security unlock-keychain -p ci "$KC"
-          echo "$MAC_CERTS_P12" | base64 -d > "$RUNNER_TEMP/certs.p12"
-          security import "$RUNNER_TEMP/certs.p12" -k "$KC" -P "$MAC_CERTS_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$KC" >/dev/null
-          security list-keychains -d user -s "$KC"
-          id=$(security find-identity -v -p codesigning "$KC" | grep 'Developer ID Application' | head -1 | awk '{print $2}')
-          [ -n "$id" ] || { echo "::error::в MAC_CERTS_P12 нет сертификата Developer ID Application"; exit 1; }
-          echo "SIGN_IDENTITY=$id" >> "$GITHUB_ENV"
-
-      - name: Сборка и подпись
-        run: |
-          VERSION="${GITHUB_REF_NAME#v}" BUILD="$GITHUB_RUN_NUMBER" \
-          SWIFT_FLAGS="--arch arm64 --arch x86_64" ./build_app.sh
-          codesign --verify --strict --verbose=2 dist/nanoDLA.app
-
-      - name: Нотаризация
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: |
-          echo "$ASC_KEY_P8" > "$RUNNER_TEMP/key.p8"
-          ditto -c -k --keepParent dist/nanoDLA.app "$RUNNER_TEMP/notarize.zip"
-          xcrun notarytool submit "$RUNNER_TEMP/notarize.zip" --wait \
-            --key "$RUNNER_TEMP/key.p8" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID"
-          xcrun stapler staple dist/nanoDLA.app
-          # архив для релиза — уже с прикреплённым билетом нотаризации
-          ditto -c -k --keepParent dist/nanoDLA.app "nanoDLA-${GITHUB_REF_NAME#v}.zip"
-
-      - name: Релиз
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" nanoDLA-*.zip --title "nanoDLA ${GITHUB_REF_NAME#v}" --generate-notes
+    uses: xdevapp/release/.github/workflows/release-app.yml@v1
+    with:
+      scheme: nanoDLA
+      platform: macos
+      # В Mac App Store приложения нет (песочница не даёт запускать
+      # sigrok-cli, а условия магазина конфликтуют с GPL), поэтому канал один.
+      channels: github
+    secrets: inherit

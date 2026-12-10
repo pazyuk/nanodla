@@ -40,11 +40,11 @@ SwiftUI, без зависимостей, драйверов и libusb — с п
 Скачайте `nanoDLA-<версия>.zip` из [Releases](../../releases), распакуйте и перенесите `nanoDLA.app` в
 `/Applications`. Для декодеров протоколов: `brew install sigrok-cli`.
 
-Для сборки из исходников нужны macOS 14+ и Xcode command line tools (Swift 5.9+):
+Для сборки из исходников нужны macOS 14+, Xcode и [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`):
 
 ```sh
 brew install sigrok-cli      # по желанию: декодеры протоколов
-./build_app.sh --install     # собирает dist/nanoDLA.app и копирует в /Applications
+make install                 # собирает nanoDLA.app и копирует в /Applications
 ```
 
 Без установки:
@@ -89,7 +89,7 @@ Sources/NanoDLAKit/   логика без интерфейса, покрыта �
   Demo.swift          эмулятор сигналов для --demo
 Sources/NanoDLA/      приложение SwiftUI: Model (состояние), Views, Wave (осциллограмма), Panels
 Resources/            прошивка fx2lafw, локализации (ключ — русская строка из исходников)
-build_app.sh          собирает и подписывает nanoDLA.app
+project.yml           проект Xcode (генерируется XcodeGen: make gen), Makefile — сборка
 ```
 
 ## Релизы
