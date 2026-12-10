@@ -24,6 +24,7 @@ jobs:
     with:
       scheme: nanoDLA
       platform: macos
+      run-tests: true
       # В Mac App Store приложения нет (песочница не даёт запускать
       # sigrok-cli, а условия магазина конфликтуют с GPL), поэтому канал один.
       channels: github
