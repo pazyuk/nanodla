@@ -1,4 +1,4 @@
-# Тесты и сборка обоих вариантов приложения — на каждый push и pull request.
+# Тесты и сборка приложения — на каждый push и pull request.
 # Релиз по тегу vX.Y.Z — в release.yml.
 #
 # Сама проверка — общая для приложений организации (xdevapp/release); здесь
@@ -22,8 +22,7 @@ jobs:
     with:
       scheme: nanoDLA
       platform: macos
-      # Release — для GitHub Releases, AppStore — сборка в песочнице.
-      configurations: Release AppStore
+      configurations: Release
       check-command: |
         app=build/Build/Products/Release/nanoDLA.app
         # То, что раньше клал в бандл build_app.sh руками: проверяем, что
@@ -40,8 +39,5 @@ jobs:
           echo "обычная сборка оказалась в песочнице" >&2
           exit 1
         fi
-        store=build/Build/Products/AppStore/nanoDLA.app
-        codesign --verify --strict --verbose=2 "$store"
-        codesign -d --entitlements - "$store" 2>/dev/null | grep -q app-sandbox
-        codesign -d --entitlements - "$store" 2>/dev/null | grep -q device.usb
-        test -f "$store/Contents/Resources/fx2lafw-saleae-logic.fw"
+        # Адрес обновлений есть в бандле: без него приложение не узнает о новой версии.
+        /usr/libexec/PlistBuddy -c 'Print :NanoDLAUpdateRepo' "$app/Contents/Info.plist" | grep -q /

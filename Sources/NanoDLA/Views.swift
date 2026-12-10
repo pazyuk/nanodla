@@ -34,6 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ n: Notification) {
         NSApp.setActivationPolicy(.regular)   // нужно при запуске без бундла (swift run)
         NSApp.activate(ignoringOtherApps: true)
+        Updater.shared.check(manual: false)
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ app: NSApplication) -> Bool { true }
@@ -51,6 +52,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 .frame(minWidth: 1200, minHeight: 520)
         }
         .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Проверить обновления…") { Updater.shared.check(manual: true) }
+                    .disabled(!Updater.shared.enabled)
+            }
             CommandGroup(replacing: .newItem) {
                 Button("Открыть…") { AppModel.shared.openPanel() }.keyboardShortcut("o")
             }
@@ -105,6 +110,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 struct ContentView: View {
     @Bindable var m: AppModel
+    @Bindable var updater = Updater.shared
 
     var body: some View {
         VStack(spacing: 0) {
@@ -137,6 +143,10 @@ struct ContentView: View {
         }
         .sheet(item: $m.editing) { DecoderSheet(m: m, d: $0) }
         .sheet(isPresented: Binding(get: { m.guesses != nil }, set: { if !$0 { m.guesses = nil } })) { DetectSheet(m: m) }
+        .sheet(isPresented: Binding(get: { updater.available != nil },
+                                    set: { if !$0 { updater.available = nil } })) {
+            if let rel = updater.available { UpdateSheet(u: updater, rel: rel) }
+        }
     }
 }
 

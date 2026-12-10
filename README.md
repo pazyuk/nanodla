@@ -100,23 +100,23 @@ A release is cut by tagging:
 git tag v1.1.0 && git push origin v1.1.0
 ```
 
-`.github/workflows/release.yml` then publishes it two ways:
+`.github/workflows/release.yml` then publishes it in [GitHub Releases](../../releases): a universal
+app signed with Developer ID and notarized, as `nanoDLA-<version>.dmg`, the same app as a `.zip`, and
+their checksums. The version is taken from the tag, the build number is the commit count. Started by
+hand (Actions → Release → Run workflow) the same run builds the version in `project.yml` and leaves
+the release as a draft.
 
-- **GitHub Releases** — a universal app signed with Developer ID and notarized, as
-  `nanoDLA-<version>.dmg`, the same app as a `.zip`, and their checksums. This is the full build:
-  not sandboxed, with protocol decoders through `sigrok-cli`.
-- **App Store Connect (TestFlight)** — the sandboxed build (`make appstore` builds the same thing
-  locally). The sandbox cannot run a `sigrok-cli` installed by Homebrew, so this build works the way
-  the app does without it: capture, measurements, export and `.sr` files, no external decoders.
-
-The version is taken from the tag, the build number is the commit count. Started by hand (Actions →
-Release → Run workflow) the same run builds the version in `project.yml` and leaves the GitHub half as
-a draft release.
+The app updates itself from those releases: it checks on launch and on **nanoDLA → Check for
+Updates…**, shows the release notes, downloads the `.zip`, verifies that it is signed as the same app
+by the same team, and replaces itself. It makes one request to GitHub for that and sends nothing else.
 
 The build-and-publish process itself is not in this repository: it is the one every app of the
 organisation uses, [xdevapp/release](https://github.com/xdevapp/release), and its README says which
-signing secrets it expects. `.github/workflows/ci.yml` runs the tests and builds both variants on every
-push and pull request.
+signing secrets it expects. `.github/workflows/ci.yml` runs the tests and builds the app on every push
+and pull request.
+
+The app is not in TestFlight or the Mac App Store: the App Sandbox required there cannot run
+`sigrok-cli`, and the App Store terms conflict with the GPL.
 
 ## License
 

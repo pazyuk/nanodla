@@ -195,3 +195,22 @@
 "CS активен низким" = "CS is active low";
 "CS не найден — границы байтов могут съехать" = "CS not found — byte boundaries may drift";
 "начало: %@" = "starts with: %@";
+
+/* обновления */
+"Не удалось проверить обновления: %@" = "Could not check for updates: %@";
+"неожиданный ответ сервера" = "unexpected server response";
+"У вас последняя версия (%@)." = "You have the latest version (%@).";
+"Не удалось проверить подпись обновления" = "Could not verify the update's signature";
+"Подпись обновления не совпадает с подписью этого приложения" = "The update's signature does not match this app's signature";
+"Идёт захват. Обновите приложение после его окончания." = "A capture is in progress. Update the app after it finishes.";
+"В архиве обновления нет приложения" = "The update archive contains no app";
+"Не удалось установить обновление: %@" = "Could not install the update: %@";
+"Описание релиза не заполнено." = "No release notes.";
+"Доступна новая версия %@" = "Version %@ is available";
+"У вас установлена версия %@." = "You have version %@.";
+"Загрузка и установка…" = "Downloading and installing…";
+"Позже" = "Later";
+"Страница релиза" = "Release page";
+"Обновить и перезапустить" = "Update and relaunch";
+"Открыть страницу релиза" = "Open release page";
+"Проверить обновления…" = "Check for Updates…";
