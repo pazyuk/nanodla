@@ -1,5 +1,8 @@
-# Тесты и сборка приложения — на каждый push и pull request.
+# Тесты и сборка обоих вариантов приложения — на каждый push и pull request.
 # Релиз по тегу vX.Y.Z — в release.yml.
+#
+# Сама проверка — общая для приложений организации (xdevapp/release); здесь
+# сказано, какое приложение, и что именно в его бандле стоит проверить.
 name: CI
 on:
   push:
@@ -14,36 +17,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: macos-26
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-      - name: Тесты пакета
-        run: swift test
-      - name: XcodeGen
-        run: command -v xcodegen || brew install xcodegen
-      - name: Сборка приложения (Release, подпись для локального запуска)
-        run: |
-          xcodebuild -version
-          make build
-          app=build/Build/Products/Release/nanoDLA.app
-          # То, что раньше клал в бандл build_app.sh руками: проверяем, что
-          # проект Xcode кладёт то же самое.
-          test -f "$app/Contents/Resources/fx2lafw-saleae-logic.fw"
-          test -f "$app/Contents/Resources/ru.lproj/Localizable.strings"
-          test -f "$app/Contents/Resources/en.lproj/Localizable.strings"
-          test -f "$app/Contents/Resources/AppIcon.icns"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist" | grep -qx nanodla.pazyuk.com
-          codesign --verify --strict --verbose=2 "$app"
-          ls -la "$app/Contents" "$app/Contents/Resources"
-          # Обычная сборка — не в песочнице: ей нужен sigrok-cli.
-          ! codesign -d --entitlements - "$app" 2>/dev/null | grep -q app-sandbox
-      - name: Сборка в песочнице (как для App Store, подпись для локального запуска)
-        run: |
-          make appstore
-          app=build/Build/Products/AppStore/nanoDLA.app
-          codesign --verify --strict --verbose=2 "$app"
-          codesign -d --entitlements - "$app" 2>/dev/null | grep -q app-sandbox
-          codesign -d --entitlements - "$app" 2>/dev/null | grep -q device.usb
-          test -f "$app/Contents/Resources/fx2lafw-saleae-logic.fw"
+  check:
+    uses: xdevapp/release/.github/workflows/check-app.yml@v1
+    with:
+      scheme: nanoDLA
+      platform: macos
+      # Release — для GitHub Releases, AppStore — сборка в песочнице.
+      configurations: Release AppStore
+      check-command: |
+        app=build/Build/Products/Release/nanoDLA.app
+        # То, что раньше клал в бандл build_app.sh руками: проверяем, что
+        # проект Xcode кладёт то же самое.
+        test -f "$app/Contents/Resources/fx2lafw-saleae-logic.fw"
+        test -f "$app/Contents/Resources/ru.lproj/Localizable.strings"
+        test -f "$app/Contents/Resources/en.lproj/Localizable.strings"
+        test -f "$app/Contents/Resources/AppIcon.icns"
+        /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist" | grep -qx nanodla.pazyuk.com
+        codesign --verify --strict --verbose=2 "$app"
+        # Обычная сборка — не в песочнице: ей нужен sigrok-cli. Через if, а не
+        # через «!»: отрицание выключает set -e, и такая строка не падает никогда.
+        if codesign -d --entitlements - "$app" 2>/dev/null | grep -q app-sandbox; then
+          echo "обычная сборка оказалась в песочнице" >&2
+          exit 1
+        fi
+        store=build/Build/Products/AppStore/nanoDLA.app
+        codesign --verify --strict --verbose=2 "$store"
+        codesign -d --entitlements - "$store" 2>/dev/null | grep -q app-sandbox
+        codesign -d --entitlements - "$store" 2>/dev/null | grep -q device.usb
+        test -f "$store/Contents/Resources/fx2lafw-saleae-logic.fw"
